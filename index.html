@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>にじイカ祭り2026 切り抜きまとめ | niziika2026</title>
+<style>
+:root{--blue:#3aa8f5;--cyan:#29c3f5;--yellow:#ffc21a;--orange:#f58a1f;--pink:#e8338f;--navy:#0d2b5e;--ink:#12306b;--sub:#5b6f94;--bg:#eef8ff;--card:#fff;--line:#cfe6f7}
+@media (prefers-color-scheme:dark){:root{--ink:#eef4ff;--sub:#9fb2d8;--bg:#0b1630;--card:#14224a;--line:#26386b}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 0 100%,rgba(255,194,26,.4),transparent 38%),radial-gradient(circle at 100% 0,rgba(41,195,245,.4),transparent 40%),var(--bg) fixed;color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--yellow)!important;padding:12px 14px;border-bottom:1px solid var(--line);padding-top:max(12px,env(safe-area-inset-top))}
+h1{font-size:18px;margin:0 0 4px}
+.lead{margin:0 0 6px;font-size:13px;color:var(--sub)}.lead.small{font-size:12px}.lead a,footer a{color:var(--pink)}
+footer{margin:36px 14px 0;padding:16px 0 0;border-top:3px solid var(--yellow);font-size:12px;line-height:1.7;color:var(--sub);max-width:760px}
+footer p{margin:0 0 8px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=search]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--yellow);border-color:var(--orange);color:var(--navy);font-weight:700}
+#status{padding:10px 14px;font-size:13px;color:var(--sub)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.card.seen{opacity:.55}
+.thumb{display:block;aspect-ratio:16/9;background:#000 center/cover}
+.body{padding:10px 12px 12px}
+.title{font-size:14px;font-weight:700;line-height:1.4;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:12px;color:var(--sub);background:none;border:0;padding:2px 0;margin-right:6px;cursor:pointer}
+.tag.team{color:var(--pink)}
+.tag:before{content:"#";color:var(--orange);margin-right:1px}
+.acts{display:flex;gap:6px;margin-top:8px}
+.act{flex:1;padding:7px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;font-size:13px;cursor:pointer}
+.act.on{background:var(--cyan);border-color:var(--cyan);color:var(--navy);font-weight:700}
+.act[data-fav].on{background:var(--pink);border-color:var(--pink);color:#fff}
+/* floating button + drawer */
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:30;width:64px;height:64px;border-radius:50%;border:3px solid var(--navy);background:var(--yellow);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fab svg{width:28px;height:28px;transition:transform .25s}
+#fab.open svg{transform:rotate(90deg)}
+#fab .badge{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:none;place-items:center;padding:0 5px}
+#fab.has .badge{display:grid}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#scrim.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,380px);background:var(--blue);color:var(--navy);z-index:25;transform:translateX(-102%);transition:transform .28s ease;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 0 110px}
+#drawer.open{transform:none}
+#drawer h2{font-size:20px;margin:26px 20px 8px;display:flex;align-items:center;gap:10px}
+#drawer h2:before{content:"#";color:var(--yellow)}
+#drawer hr{border:0;border-top:1px solid rgba(255,255,255,.8);margin:14px 0}
+.item{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:16px;padding:12px 20px;cursor:pointer}
+.item:before{content:"";width:14px;height:2px;background:#fff;flex:none;transform:translateY(-4px)}
+.item small{color:rgba(13,43,94,.7);font-size:13px}
+.item.active{background:var(--yellow) radial-gradient(rgba(245,138,31,.55) 1px,transparent 1.5px) 0 0/5px 5px;font-weight:700}
+.item.active:before{background:var(--pink)}
+.btn{padding:10px 14px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip.reset{margin-left:auto;border-color:var(--pink);color:var(--pink)}
+.dtop{padding:8px 20px 0}
+.dtop input{width:100%;padding:10px 12px;border:0;border-radius:10px;font-size:16px;background:#fff;color:#12306b}
+.jump{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.jump button{border:2px solid var(--navy);background:none;color:var(--navy);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.jump .dreset{background:var(--yellow);margin-left:auto}
+.none{padding:14px 20px;color:var(--navy)}
+.empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>にじイカ祭り2026 切り抜きまとめ</h1>
+  <p class="lead">検索、またはライバーをタップで絞り込み</p>
+  <p class="lead small">お気づきの点があればこちらへ → <a href="https://x.com/e0gamexxx" target="_blank" rel="noopener">X（@e0gamexxx）</a></p>
+  <div class="row"><input id="q" type="search" placeholder="タイトル・ライバー・チームで検索" enterkeyhint="search"><button class="btn" id="goSearch">検索する</button></div>
+  <div class="chips">
+    <button class="chip" id="fOnly" aria-pressed="false">♥ お気に入り</button>
+    <button class="chip" id="fUnseen" aria-pressed="false">見てないものだけ</button>
+    <button class="chip reset" id="reset">選択をリセット</button>
+  </div>
+</header>
+<div id="status"></div>
+<main id="grid"></main>
+<footer>
+  <p>このサイトは、にじさんじの切り抜き動画を紹介する、非公式のファン運営のまとめサイトです。ANYCOLOR株式会社、所属ライバー、各動画の投稿者とは関係ありません。</p>
+  <p>動画・サムネイル・タイトルの権利は、各投稿者およびANYCOLOR株式会社にあります。動画はYouTubeへのリンクで紹介しており、転載はしていません。</p>
+  <p>掲載内容に関するご連絡・掲載の削除のご希望は、<a href="https://x.com/e0gamexxx" target="_blank" rel="noopener">X（@e0gamexxx）</a>までお願いします。</p>
+</footer>
+
+<div id="scrim"></div>
+<nav id="drawer" aria-label="タグで絞り込み">
+  <div class="dtop">
+    <input id="tq" type="search" placeholder="タグを検索（ライバー・チーム）">
+    <div class="jump"><button id="jL">ライバー</button><button id="jT">チーム</button><button id="dreset" class="dreset">リセット</button></div>
+  </div>
+  <div id="dlist"></div>
+</nav>
+<button id="fab" aria-label="ライバー一覧を開く" aria-expanded="false">
+  <svg id="icoMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <span class="badge"></span>
+</button>
+
+<script>
+/* ▼ 動画一覧はこのスプレッドシート（ウェブに公開したCSV）から読み込みます */
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vSgOciTzViEXwf2LBjm6yERkX6q46OGMpZ13Jj754NLR4-r3LZy0qnUvEGHZb84T0lYqLuF_3btJouP/pub?output=csv";
+/* ▲ */
+let VIDEOS=[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;else if(ch==','){r.push(c);c=""}
+  else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);rows.push(r);r=[];c=""}else c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}return rows}
+const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/|embed\/)([\w-]{11})/);return m?m[1]:null};
+const sp=t=>String(t||"").split(/[,、，\/／;；\n]+/).map(x=>x.trim()).filter(Boolean);
+function toVideos(rows){
+  rows=rows.filter(r=>r.some(x=>x.trim()));
+  if(!rows.length) return [];
+  const hasHead=!rows[0].some(x=>ytId(x));
+  const H=hasHead?rows[0].map(x=>x.trim()):[], body=hasHead?rows.slice(1):rows;
+  const cols=Math.max(...rows.map(r=>r.length));
+  let iu=-1,best=0;
+  for(let i=0;i<cols;i++){const n=body.filter(r=>ytId(r[i])).length;if(n>best){best=n;iu=i}}
+  if(iu<0) return [];
+  const find=re=>H.findIndex((h,i)=>i!==iu&&re.test(h));
+  const it=find(/タイトル|title|題名/i);
+  let il=find(/livers?|ライバー|出演|タグ|メンバー/i);
+  const ig=find(/teams?|チーム/i);
+  if(il<0) il=[...Array(cols).keys()].find(i=>i!==iu&&i!==it&&i!==ig);
+  const titles=(()=>{try{return JSON.parse(localStorage.getItem("niziika2026:titles")||"{}")}catch(e){return {}}})();
+  const seenIds=new Set(), out=[];
+  body.forEach(r=>{const id=ytId(r[iu]);if(!id||seenIds.has(id))return;seenIds.add(id);
+    out.push({id,
+      title:((it>=0&&r[it])||"").trim()||titles[id]||"",
+      livers:sp(il>=0&&r[il]), teams:sp(ig>=0&&r[ig])});});
+  return out;
+}
+async function fillTitles(){
+  const need=VIDEOS.filter(v=>!v.title); if(!need.length) return;
+  let cache={};try{cache=JSON.parse(localStorage.getItem("niziika2026:titles")||"{}")}catch(e){}
+  await Promise.allSettled(need.map(async v=>{
+    const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+v.id));
+    if(!r.ok) return; v.title=(await r.json()).title||""; if(v.title) cache[v.id]=v.title;}));
+  try{localStorage.setItem("niziika2026:titles",JSON.stringify(cache))}catch(e){}
+  render();
+}
+async function load(){
+  $("#status").textContent="読み込み中…";
+  try{
+    const res=await fetch(SHEET_CSV+"&t="+Date.now());
+    if(!res.ok) throw new Error(res.status);
+    VIDEOS=toVideos(parseCSV(await res.text()));
+  }catch(e){ $("#status").textContent="動画一覧を読み込めませんでした。時間をおいて再読み込みしてください。"; return; }
+  computeTags(); render(); fillTitles();
+}
+
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]") }catch(e){ return [] } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
+};
+let favs = new Set(store.get("niziika2026:favs")), seen = new Set(store.get("niziika2026:seen"));
+let state = {liver:null, team:null, q:"", favOnly:false, unseen:false};
+
+// タグ件数を自動集計
+let counts = {}, livers = [], tcounts = {}, teams = [];
+const tally=(key)=>{const c={};VIDEOS.forEach(v=>v[key].forEach(x=>c[x]=(c[x]||0)+1));return [c,Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,"ja"))]};
+function computeTags(){ [counts,livers]=tally("livers"); [tcounts,teams]=tally("teams"); }
+
+const cut = t => { const a=[...(t||"")]; return a.length>20 ? a.slice(0,20).join("")+"…" : (t||""); };
+let tagQ = "";
+function buildDrawer(){
+  const q = tagQ.trim().toLowerCase();
+  const hit = x => !q || x.toLowerCase().includes(q);
+  const mk = (k,name,n,val,cur) => `<button class="item ${cur===val?"active":""}" data-k="${k}" data-l="${val===null?"":esc(val)}">${esc(name)}<small>(${n})</small></button>`;
+  const L = livers.filter(hit), T = teams.filter(hit);
+  let h = q ? "" : mk("all","すべての動画",VIDEOS.length,null,null) + "<hr>";
+  if(L.length) h += `<h2 id="sec-liver">ライバーから探す</h2>` + L.map(l=>mk("liver",l,counts[l],l,state.liver)).join("");
+  if(T.length) h += (L.length?"<hr>":"") + `<h2 id="sec-team">チームから探す</h2>` + T.map(t=>mk("team",t,tcounts[t],t,state.team)).join("");
+  if(!L.length && !T.length) h += `<p class="none">該当するタグがありません</p>`;
+  $("#dlist").innerHTML = h;
+  $("#jL").textContent = `ライバー (${livers.length})`; $("#jT").textContent = `チーム (${teams.length})`;
+  $("#jT").style.display = teams.length ? "" : "none";
+}
+function matches(v){
+  if(state.liver && !v.livers.includes(state.liver)) return false;
+  if(state.team && !v.teams.includes(state.team)) return false;
+  if(state.favOnly && !favs.has(v.id)) return false;
+  if(state.unseen && seen.has(v.id)) return false;
+  const q = state.q.trim().toLowerCase();
+  if(q && !((v.title||"")+" "+v.livers.join(" ")+" "+v.teams.join(" ")).toLowerCase().includes(q)) return false;
+  return true;
+}
+function render(){
+  const list = VIDEOS.filter(matches);
+  $("#grid").innerHTML = list.length ? list.map(v=>`
+    <article class="card ${seen.has(v.id)?"seen":""}">
+      <a class="thumb" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-seen="${v.id}" aria-label="動画を開く"></a>
+      <div class="body">
+        <h3 class="title" title="${esc(v.title||"")}">${esc(cut(v.title)||"タイトル読み込み中…")}</h3>
+        <div class="tags">${v.livers.map(l=>`<button class="tag" data-k="liver" data-l="${esc(l)}">${esc(l)}</button>`).join("")}${v.teams.map(t=>`<button class="tag team" data-k="team" data-l="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        <div class="acts">
+          <button class="act ${favs.has(v.id)?"on":""}" data-fav="${v.id}">${favs.has(v.id)?"♥ お気に入り":"♡ お気に入り"}</button>
+          <button class="act ${seen.has(v.id)?"on":""}" data-toggle-seen="${v.id}">${seen.has(v.id)?"✓ 見た":"見た"}</button>
+        </div>
+      </div>
+    </article>`).join("") : `<p class="empty">条件に合う動画がありません</p>`;
+  $("#status").textContent = [state.liver,state.team].filter(Boolean).map(x=>`#${x} `).join("")+(state.liver||state.team?"・ ":"") + `${list.length}件`;
+  const fab = $("#fab"); const nAct=(state.liver?1:0)+(state.team?1:0); fab.classList.toggle("has", nAct>0);
+  fab.querySelector(".badge").textContent = nAct||"";
+  buildDrawer();
+}
+function toggleDrawer(open){
+  $("#drawer").classList.toggle("open",open);
+  $("#scrim").classList.toggle("open",open);
+  const fab=$("#fab"); fab.classList.toggle("open",open); fab.setAttribute("aria-expanded",open);
+  $("#icoMenu").innerHTML = open ? '<path d="M5 5l14 14M19 5L5 19"/>' : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+}
+function setTag(k,l){ if(k==="all"){state.liver=null;state.team=null}else{ state[k]=(state[k]===l)?null:l; } render(); }
+function flip(set,key,id){ set.has(id)?set.delete(id):set.add(id); store.set(key,[...set]); render(); }
+
+$("#fab").onclick = () => toggleDrawer(!$("#drawer").classList.contains("open"));
+$("#scrim").onclick = () => toggleDrawer(false);
+document.addEventListener("keydown", e => { if(e.key==="Escape") toggleDrawer(false); });
+$("#drawer").onclick = e => { const b=e.target.closest(".item"); if(b){ setTag(b.dataset.k,b.dataset.l); toggleDrawer(false); scrollTo({top:0,behavior:"smooth"}); } };
+$("#grid").onclick = e => {
+  const t=e.target.closest(".tag"); if(t){ setTag(t.dataset.k,t.dataset.l); return scrollTo({top:0,behavior:"smooth"}); }
+  const f=e.target.closest("[data-fav]"); if(f) return flip(favs,"niziika2026:favs",f.dataset.fav);
+  const s=e.target.closest("[data-toggle-seen]"); if(s) return flip(seen,"niziika2026:seen",s.dataset.toggleSeen);
+};
+const doSearch = () => { state.q=$("#q").value; render(); $("#q").blur(); };
+$("#goSearch").onclick = doSearch;
+$("#q").onkeydown = e => { if(e.key==="Enter"){ e.preventDefault(); doSearch(); } };
+$("#q").oninput = e => { if(!e.target.value && state.q){ state.q=""; render(); } };
+$("#tq").oninput = e => { tagQ=e.target.value; buildDrawer(); };
+const jump = id => { const el=document.getElementById(id); if(el) $("#drawer").scrollTo({top:el.offsetTop-70,behavior:"smooth"}); };
+$("#jL").onclick = () => jump("sec-liver"); $("#jT").onclick = () => jump("sec-team");
+function resetAll(){
+  state = {liver:null, team:null, q:"", favOnly:false, unseen:false}; tagQ="";
+  $("#q").value=""; $("#tq").value="";
+  $("#fOnly").setAttribute("aria-pressed","false"); $("#fUnseen").setAttribute("aria-pressed","false");
+  render(); scrollTo({top:0,behavior:"smooth"});
+}
+$("#reset").onclick = resetAll; $("#dreset").onclick = () => { resetAll(); toggleDrawer(false); };
+$("#fOnly").onclick = e => { state.favOnly=!state.favOnly; e.currentTarget.setAttribute("aria-pressed",state.favOnly); render(); };
+$("#fUnseen").onclick = e => { state.unseen=!state.unseen; e.currentTarget.setAttribute("aria-pressed",state.unseen); render(); };
+load();
+</script>
+</body>
+</html>
