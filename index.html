@@ -42,24 +42,30 @@ input[type=search]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--l
 #fab.has .badge{display:grid}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
 #scrim.open{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,380px);background:var(--blue);color:var(--navy);z-index:25;transform:translateX(-102%);transition:transform .28s ease;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 0 110px}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,380px);background:#1b66c4;color:#fff;z-index:25;transform:translateX(-102%);transition:transform .28s ease;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 0 110px}
 #drawer.open{transform:none}
-#drawer h2{font-size:20px;margin:26px 20px 8px;display:flex;align-items:center;gap:10px}
+#drawer h2{font-size:18px;margin:20px 20px 10px;display:flex;align-items:center;gap:10px}
 #drawer h2:before{content:"#";color:var(--yellow)}
 #drawer hr{border:0;border-top:1px solid rgba(255,255,255,.8);margin:14px 0}
 .item{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:16px;padding:12px 20px;cursor:pointer}
 .item:before{content:"";width:14px;height:2px;background:#fff;flex:none;transform:translateY(-4px)}
-.item small{color:rgba(13,43,94,.7);font-size:13px}
-.item.active{background:var(--yellow) radial-gradient(rgba(245,138,31,.55) 1px,transparent 1.5px) 0 0/5px 5px;font-weight:700}
+.item small{color:rgba(255,255,255,.8);font-size:13px}
+.item.active{color:var(--navy);background:var(--yellow) radial-gradient(rgba(245,138,31,.55) 1px,transparent 1.5px) 0 0/5px 5px;font-weight:700}
 .item.active:before{background:var(--pink)}
+.item.active small{color:rgba(13,43,94,.75)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}
+.item.pill{width:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;color:var(--navy);font-size:14px;font-weight:700;line-height:1.2;border:2px solid #fff}
+.item.pill:before{display:none}
+.item.pill small{color:rgba(13,43,94,.65);font-size:12px;font-weight:400}
+.item.pill.active{background:var(--yellow);border-color:var(--orange);background-image:none}
 .btn{padding:10px 14px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .chip.reset{margin-left:auto;border-color:var(--pink);color:var(--pink)}
 .dtop{padding:8px 20px 0}
 .dtop input{width:100%;padding:10px 12px;border:0;border-radius:10px;font-size:16px;background:#fff;color:#12306b}
 .jump{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.jump button{border:2px solid var(--navy);background:none;color:var(--navy);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
-.jump .dreset{background:var(--yellow);margin-left:auto}
-.none{padding:14px 20px;color:var(--navy)}
+.jump button{border:2px solid #fff;background:none;color:#fff;border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.jump .dreset{background:var(--yellow);border-color:var(--yellow);color:var(--navy);margin-left:auto}
+.none{padding:14px 20px;color:#fff}
 .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:40px 0}
 </style>
 </head>
@@ -168,11 +174,11 @@ let tagQ = "";
 function buildDrawer(){
   const q = tagQ.trim().toLowerCase();
   const hit = x => !q || x.toLowerCase().includes(q);
-  const mk = (k,name,n,val,cur) => `<button class="item ${cur===val?"active":""}" data-k="${k}" data-l="${val===null?"":esc(val)}">${esc(name)}<small>(${n})</small></button>`;
+  const mk = (k,name,n,val,cur) => `<button class="item ${k==="all"?"":"pill"} ${cur===val?"active":""}" data-k="${k}" data-l="${val===null?"":esc(val)}">${esc(name)}<small>(${n})</small></button>`;
   const L = livers.filter(hit), T = teams.filter(hit);
   let h = q ? "" : mk("all","すべての動画",VIDEOS.length,null,null) + "<hr>";
-  if(L.length) h += `<h2 id="sec-liver">ライバーから探す</h2>` + L.map(l=>mk("liver",l,counts[l],l,state.liver)).join("");
-  if(T.length) h += (L.length?"<hr>":"") + `<h2 id="sec-team">チームから探す</h2>` + T.map(t=>mk("team",t,tcounts[t],t,state.team)).join("");
+  if(L.length) h += `<h2 id="sec-liver">ライバーから探す</h2>` + `<div class="pills">`+L.map(l=>mk("liver",l,counts[l],l,state.liver)).join("")+`</div>`;
+  if(T.length) h += (L.length?"<hr>":"") + `<h2 id="sec-team">チームから探す</h2>` + `<div class="pills">`+T.map(t=>mk("team",t,tcounts[t],t,state.team)).join("")+`</div>`;
   if(!L.length && !T.length) h += `<p class="none">該当するタグがありません</p>`;
   $("#dlist").innerHTML = h;
   $("#jL").textContent = `ライバー (${livers.length})`; $("#jT").textContent = `チーム (${teams.length})`;
